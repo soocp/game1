@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>回声终点 Echo Terminus</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Crect x='14' y='6' width='4' height='20' fill='%23ffffff'/%3E%3Crect x='6' y='14' width='20' height='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="ui">
+    <!-- 战斗 HUD -->
+    <div id="hud" class="hidden">
+      <div id="vitals">
+        <div class="vbar">
+          <span class="vlabel">HP</span>
+          <div class="vtrack"><i id="hp-fill"></i></div>
+          <span class="vnum" id="hp-num">100</span>
+        </div>
+        <div class="vbar">
+          <span class="vlabel">ARM</span>
+          <div class="vtrack"><i id="arm-fill" class="armor"></i></div>
+          <span class="vnum" id="arm-num">50</span>
+        </div>
+      </div>
+
+      <div id="minimapWrap">
+        <canvas id="minimap" width="220" height="220"></canvas>
+        <div id="minimapLabel">MAP</div>
+      </div>
+
+      <div id="roomTag">
+        <h2 id="room-title">入口大厅</h2>
+        <p id="room-sub"></p>
+      </div>
+
+      <!-- 新手教程卡（试玩段） -->
+      <div id="tutorialCard" class="hidden">
+        <div id="tutStep">教程 1 / 8</div>
+        <div id="tutBody">
+          <span id="tutKey">W A S D</span>
+          <span id="tutText">先走起来。</span>
+        </div>
+        <div id="tutDots"></div>
+      </div>
+
+      <!-- 章节过场卡 -->
+      <div id="chapterCard" class="hidden">
+        <div id="chapEyebrow">LEVEL 00 · 教程</div>
+        <div id="chapTitle">回声终点</div>
+        <div id="chapSub">四个房间 · 一套节拍</div>
+      </div>
+
+      <div id="scorePanel">
+        <div id="score">0</div>
+        <div id="syncBadge">IN SYNC ×1.15</div>
+        <div id="grazeCount"></div>
+        <div id="enemyCount"></div>
+      </div>
+
+      <div id="threat">
+        <i id="threatL"></i><i id="threatR"></i>
+      </div>
+      <div id="parryFx"><i class="ring"></i><i class="arc"></i><i class="spark s1"></i><i class="spark s2"></i></div>
+      <div id="clearFx"></div>
+      <div id="killFlash"></div>
+      <div id="beamFlash"></div>
+      <div id="dodgeFlash"></div>
+      <div id="dodgeBanner"></div>
+      <div id="beatPulse"></div>
+      <div id="crosshair">
+        <span class="ch t"></span><span class="ch b"></span>
+        <span class="ch l"></span><span class="ch r"></span>
+        <span id="hitmarker"></span>
+        <span id="dashRing"></span>
+        <span id="threatRing"></span>
+      </div>
+
+      <div id="comboPanel">
+        <div id="comboNum">0</div>
+        <div id="comboLabel">COMBO</div>
+        <div id="comboBar"><i></i></div>
+        <div id="comboMult">×1.00</div>
+      </div>
+
+      <div id="dashBar">
+        <div id="dashBarFill"></div>
+        <span id="dashBarText">DASH</span>
+      </div>
+
+      <div id="parryBar">
+        <div id="parryBarFill"></div>
+        <span id="parryBarText">PARRY</span>
+      </div>
+
+      <div id="judgeWrap"><div id="judge"></div><div id="judgeTime"></div></div>
+      <div id="objective"></div>
+      <div id="subtitle"></div>
+      <div id="toast"></div>
+      <div id="vignette"></div>
+      <div id="interact"></div>
+    </div>
+
+    <!-- 标题 / 主菜单 -->
+    <div id="titleScreen" class="screen">
+      <div class="titleInner">
+        <p class="eyebrow">ECHO TERMINUS</p>
+        <h1>回声终点</h1>
+        <p class="tagline">音乐不是背景，是关卡本身。</p>
+        <div class="menu">
+          <button id="startBtn" class="btn">继 续</button>
+          <button id="levelsBtn" class="btn ghost">选 择 关 卡</button>
+          <button id="newGameBtn" class="btn ghost">新 游 戏</button>
+          <button id="settingsBtn" class="btn ghost">设 置</button>
+        </div>
+        <p class="hint">WASD 移动 · 鼠标瞄准 · 左键射击 · 空格跳 · Shift 冲刺 · ESC 暂停</p>
+        <p class="meta-line" id="metaLine"></p>
+      </div>
+    </div>
+
+    <!-- 选择关卡 -->
+    <div id="levelScreen" class="screen hidden">
+      <div class="titleInner">
+        <p class="eyebrow">SELECT LEVEL</p>
+        <h1>选择关卡</h1>
+        <div id="levelList" class="levelList"></div>
+        <button id="levelBackBtn" class="btn ghost">返 回</button>
+        <p class="hint">选关会从该关开头重新开始，进度按所选关卡记。</p>
+      </div>
+    </div>
+
+    <!-- 暂停 -->
+    <div id="pauseScreen" class="screen hidden">
+      <div class="titleInner">
+        <h2>暂停</h2>
+        <p class="tagline">系统仍在等你。</p>
+        <button id="resumeBtn" class="btn">继 续</button>
+        <button id="pauseLevelsBtn" class="btn ghost">选 择 关 卡</button>
+        <button id="pauseSettingsBtn" class="btn ghost">设 置</button>
+        <button id="restartBtn" class="btn ghost">从大厅重来</button>
+        <p class="hint">点画面任意处 / 按 ESC 继续</p>
+      </div>
+    </div>
+
+    <!-- 终端：名字输入（meta 破墙） -->
+    <div id="terminalScreen" class="screen hidden">
+      <div class="terminal">
+        <p class="term-line">> 输入你的名字，就能离开。</p>
+        <div class="term-input">
+          <span>&gt;</span>
+          <input id="nameInput" maxlength="18" autocomplete="off" spellcheck="false" />
+          <span class="caret">_</span>
+        </div>
+        <p class="term-hint">按 Enter 提交 · 按 ESC 不输入</p>
+        <p class="term-note" id="termNote"></p>
+      </div>
+    </div>
+
+    <!-- 结局 -->
+    <div id="endScreen" class="screen hidden">
+      <div class="titleInner">
+        <p class="eyebrow" id="endEyebrow">END</p>
+        <h2 id="endTitle"></h2>
+        <p class="tagline" id="endBody"></p>
+        <div id="endStats"></div>
+        <button id="againBtn" class="btn">再听一遍</button>
+      </div>
+    </div>
+
+    <div id="calibScreen" class="screen hidden">
+      <div class="titleInner calib">
+        <p class="eyebrow">CALIBRATION</p>
+        <h2>跟着"哒"点</h2>
+        <p class="tagline" id="calibTip">听到一下，点一下。点 16 下就行。</p>
+
+        <div id="calibStage">
+          <div id="calibRing"></div>
+          <div id="calibCore"></div>
+          <div id="calibJudge"></div>
+        </div>
+
+        <div id="calibPips"></div>
+        <div id="calibCount">0 / 16</div>
+        <div class="menu inline">
+          <button id="calibSkipBtn" class="btn ghost small">跳 过</button>
+        </div>
+        <p class="hint">如果耳机有延迟，这一步能把它抵消掉 · ESC 返回</p>
+      </div>
+    </div>
+
+    <!-- 设置 -->
+    <div id="settingsScreen" class="screen hidden">
+      <div class="titleInner settings">
+        <p class="eyebrow">SETTINGS</p>
+        <h2>设置</h2>
+
+        <div class="srow">
+          <label for="setMusic">音乐</label>
+          <input id="setMusic" type="range" min="0" max="100" step="1" />
+          <span class="sval" id="setMusicVal">80</span>
+        </div>
+        <div class="srow">
+          <label for="setSfx">音效</label>
+          <input id="setSfx" type="range" min="0" max="100" step="1" />
+          <span class="sval" id="setSfxVal">90</span>
+        </div>
+        <div class="srow">
+          <label for="setSens">灵敏度</label>
+          <input id="setSens" type="range" min="40" max="240" step="5" />
+          <span class="sval" id="setSensVal">1.00</span>
+        </div>
+
+        <div class="srow toggle">
+          <label>画质</label>
+          <button id="setQuality" class="switch" data-on="1">中</button>
+        </div>
+        <div class="srow toggle">
+          <label>泛光</label>
+          <button id="setBloom" class="switch" data-on="0">关</button>
+        </div>
+        <div class="srow toggle">
+          <label>屏幕震动</label>
+          <button id="setShake" class="switch" data-on="0">关</button>
+        </div>
+        <div class="srow toggle">
+          <label>旁白</label>
+          <button id="setNarr" class="switch" data-on="0">关</button>
+        </div>
+
+        <p class="hint" id="setFps">帧率 --</p>
+
+        <div class="menu">
+          <button id="calibBtn" class="btn ghost small">延迟校准</button>
+          <button id="resetSettingsBtn" class="btn ghost small">恢复默认</button>
+          <button id="settingsBackBtn" class="btn small">返 回</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="fatalBar"></div>
+    <div id="lockHint" class="hidden">点击画面锁定鼠标</div>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Echo Terminus · 自检</title>
+  <style>
+    body { background:#08080b; color:#eaeaf0; font-family: ui-monospace, Consolas, monospace; padding:32px; }
+    h1 { font-size:16px; letter-spacing:.3em; font-weight:400; }
+    #summary { font-size:13px; letter-spacing:.2em; margin:12px 0 20px; }
+    #summary.ok { color:#7dffb0; }
+    #summary.bad { color:#ff5d7a; }
+    pre { font-size:12px; line-height:1.9; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ECHO TERMINUS / SELF TEST</h1>
+  <div id="summary">running…</div>
+  <pre id="out"></pre>
+  <script type="module" src="/src/test/selftest.ts"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+
+# 构建产物（GitHub Pages 由 Actions 现场构建，不入库）
+dist/
+dist-app/
+dist-app-final/
+
+# Electron 打包产物与中间目录（几百 MB，不入库）
+release/
+release[0-9]*/
+.stage/
+.stage-*/
+.asar-out/
+
+# 本地测试截图 / 日志
+_verify/
+*.log
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 发布平台内部标记
+*.genie
+.workbuddy/

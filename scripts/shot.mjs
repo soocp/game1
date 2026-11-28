@@ -1,0 +1,24 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const room = Number(process.argv[2] ?? 1);
+const wait = Number(process.argv[3] ?? 7000);
+const name = process.argv[4] ?? `shot-${room}`;
+const browser = await chromium.launch({ executablePath: EDGE, headless: true,
+  args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 760 } });
+const errs = [];
+page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+page.on('console', m => { if (m.type()==='error') errs.push('CONSOLE ' + m.text()); });
+page.on('response', r => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`); });
+await page.goto('http://127.0.0.1:5274/', { waitUntil: 'networkidle' });
+await page.waitForTimeout(600);
+await page.click('#startBtn');
+await page.waitForTimeout(400);
+await page.evaluate((r)=>window.__ECHO__.jump(r), room);
+await page.waitForTimeout(wait);
+const st = await page.evaluate(()=>({ enemies: window.__ECHO__.enemies, beat: window.__ECHO__.beat.toFixed(1), diag: window.__ECHO__.diag() }));
+console.log(name, JSON.stringify(st));
+await page.screenshot({ path: `_verify/${name}.png` });
+if (errs.length) console.log(errs.join('\n'));
+await browser.close();

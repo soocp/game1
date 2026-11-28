@@ -1,0 +1,44 @@
+{
+  "name": "echo-terminus-beatsync",
+  "private": true,
+  "version": "4.3.1",
+  "type": "module",
+  "description": "Echo Terminus — a music-driven first-person arena shooter",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "game": "npm run build && electron .",
+    "electron": "electron .",
+    "verify": "node scripts/chartlint.mjs && node scripts/test.mjs && node scripts/beataudit.mjs && node scripts/musicstart.mjs && node scripts/judgewindow.mjs && node scripts/firerate.mjs && node scripts/attackshape.mjs && node scripts/aimassist.mjs && node scripts/parrycheck.mjs && node scripts/dashgraze.mjs && node scripts/threatcheck.mjs && node scripts/uitest.mjs && node scripts/calibtest.mjs && node scripts/combatfeel.mjs && node scripts/beatstress.mjs && node scripts/stability.mjs && node scripts/mapcheck.mjs && node scripts/leveltest.mjs && node scripts/maptest.mjs && node scripts/editortest.mjs && node scripts/timelinetest.mjs && node scripts/accept.mjs",
+    "audit": "node scripts/beataudit.mjs",
+    "lint:chart": "node scripts/chartlint.mjs",
+    "attackshape": "node scripts/attackshape.mjs",
+    "dashgraze": "node scripts/dashgraze.mjs",
+    "threatcheck": "node scripts/threatcheck.mjs",
+    "uitest": "node scripts/uitest.mjs",
+    "calibtest": "node scripts/calibtest.mjs",
+    "combatfeel": "node scripts/combatfeel.mjs",
+    "aimassist": "node scripts/aimassist.mjs",
+    "musicstart": "node scripts/musicstart.mjs",
+    "parrycheck": "node scripts/parrycheck.mjs",
+    "leveltest": "node scripts/leveltest.mjs",
+    "pacing": "node scripts/pacing.mjs",
+    "mapcheck": "node scripts/mapcheck.mjs",
+    "maptest": "node scripts/maptest.mjs",
+    "editortest": "node scripts/editortest.mjs",
+    "timelinetest": "node scripts/timelinetest.mjs"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.169.0",
+    "electron": "^45.4.1",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  },
+  "main": "electron/main.cjs"
+}
