@@ -1,0 +1,270 @@
+{
+  "id": "demo",
+  "name": "自建关卡 · 示例",
+  "sub": "两间房 · 掩体 + 高台",
+  "trackId": "first",
+  "rooms": [
+    {
+      "id": "d1",
+      "title": "自建 1/2 · 落点",
+      "kind": "arena",
+      "size": [
+        40,
+        12,
+        44
+      ],
+      "accent": "0x6ee7ff",
+      "chapter": 1,
+      "lockOnEnter": true,
+      "openSide": "x-",
+      "vista": "ring",
+      "layout": [
+        {
+          "x": 0,
+          "z": 8,
+          "w": 6,
+          "d": 3,
+          "h": 2.4,
+          "kind": "cover"
+        },
+        {
+          "x": -8,
+          "z": 4,
+          "w": 2.4,
+          "d": 10,
+          "h": 2.0,
+          "kind": "cover"
+        },
+        {
+          "x": 8,
+          "z": 4,
+          "w": 2.4,
+          "d": 10,
+          "h": 2.0,
+          "kind": "cover"
+        },
+        {
+          "x": 0,
+          "z": -10,
+          "w": 10,
+          "d": 12,
+          "h": 2.0,
+          "kind": "platform"
+        }
+      ],
+      "stairs": [
+        {
+          "x": 0,
+          "z": 1,
+          "w": 4.2,
+          "dir": "z-",
+          "len": 5,
+          "from": 0,
+          "to": 2.0
+        }
+      ],
+      "waves": [
+        {
+          "spawns": [
+            {
+              "enemy": "E1",
+              "anchor": [
+                -0.5,
+                -0.4
+              ]
+            },
+            {
+              "enemy": "E1",
+              "anchor": [
+                0.5,
+                -0.4
+              ]
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemy": "E1",
+              "anchor": [
+                -0.7,
+                0.3
+              ]
+            },
+            {
+              "enemy": "E2",
+              "anchor": [
+                0.1,
+                -0.7
+              ]
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemy": "E2",
+              "anchor": [
+                0.6,
+                0.4
+              ]
+            },
+            {
+              "enemy": "E1",
+              "anchor": [
+                0,
+                -0.2
+              ]
+            },
+            {
+              "enemy": "E3",
+              "anchor": [
+                -0.6,
+                -0.6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "自建 2/2 · 双台",
+      "kind": "arena",
+      "size": [
+        44,
+        14,
+        48
+      ],
+      "accent": "0xffb454",
+      "chapter": 1,
+      "lockOnEnter": true,
+      "openSide": "z+",
+      "vista": "spires",
+      "layout": [
+        {
+          "x": -14,
+          "z": -6,
+          "w": 8,
+          "d": 14,
+          "h": 2.2,
+          "kind": "platform"
+        },
+        {
+          "x": 14,
+          "z": -6,
+          "w": 8,
+          "d": 14,
+          "h": 2.2,
+          "kind": "platform"
+        },
+        {
+          "x": 0,
+          "z": -6,
+          "w": 8,
+          "d": 1.3,
+          "h": 3.6,
+          "kind": "wall"
+        },
+        {
+          "x": 0,
+          "z": 6,
+          "w": 3.4,
+          "d": 3.4,
+          "h": 2.2,
+          "kind": "cover"
+        }
+      ],
+      "stairs": [
+        {
+          "x": -14,
+          "z": 6,
+          "w": 4,
+          "dir": "z-",
+          "len": 5.4,
+          "from": 0,
+          "to": 2.2
+        },
+        {
+          "x": 14,
+          "z": 6,
+          "w": 4,
+          "dir": "z-",
+          "len": 5.4,
+          "from": 0,
+          "to": 2.2
+        }
+      ],
+      "waves": [
+        {
+          "spawns": [
+            {
+              "enemy": "E1",
+              "anchor": [
+                -0.6,
+                -0.5
+              ]
+            },
+            {
+              "enemy": "E2",
+              "anchor": [
+                0.6,
+                -0.5
+              ]
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemy": "E3",
+              "anchor": [
+                0,
+                -0.8
+              ]
+            },
+            {
+              "enemy": "E1",
+              "anchor": [
+                -0.8,
+                0.2
+              ]
+            },
+            {
+              "enemy": "E1",
+              "anchor": [
+                0.8,
+                0.2
+              ]
+            }
+          ]
+        },
+        {
+          "spawns": [
+            {
+              "enemy": "E4",
+              "anchor": [
+                0,
+                -0.6
+              ]
+            },
+            {
+              "enemy": "E2",
+              "anchor": [
+                -0.5,
+                0.4
+              ]
+            },
+            {
+              "enemy": "E1",
+              "anchor": [
+                0.5,
+                0.4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

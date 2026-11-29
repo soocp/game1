@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地图编辑器 · 回声终点</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Crect x='4' y='14' width='24' height='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/editor-BM0zAtf8.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/CustomMaps-5PFcWbXL.js">
+  <link rel="stylesheet" crossorigin href="./assets/editor-DfSM_Az8.css">
+</head>
+<body>
+  <header id="topbar">
+    <span class="brand">地图编辑器</span>
+    <label class="field">
+      关卡名
+      <input id="packName" type="text" spellcheck="false" />
+    </label>
+    <div class="spacer"></div>
+    <button id="newBtn" class="btn ghost">新建</button>
+    <button id="builtinBtn" class="btn ghost">导入内置关卡</button>
+    <button id="importBtn" class="btn ghost">导入 JSON</button>
+    <input id="fileInput" type="file" accept="application/json" hidden />
+    <button id="exportBtn" class="btn ghost">导出 JSON</button>
+    <button id="playBtn" class="btn">试玩</button>
+  </header>
+
+  <main>
+    <aside id="tools">
+      <div class="toolGroup">
+        <button class="tool" data-tool="select">选择</button>
+        <button class="tool" data-tool="cover">掩体</button>
+        <button class="tool" data-tool="wall">隔断墙</button>
+        <button class="tool" data-tool="platform">高台</button>
+        <button class="tool" data-tool="stairs">斜坡</button>
+        <button class="tool" data-tool="spawn">刷怪点</button>
+      </div>
+      <div class="toolGroup">
+        <button id="delBlockBtn" class="mini">删除方块</button>
+        <label class="mini field">网格
+          <select id="snap">
+            <option value="0.5">0.5m</option>
+            <option value="1" selected>1m</option>
+            <option value="0.25">0.25m</option>
+          </select>
+        </label>
+      </div>
+      <div class="tip" id="toolTip">点选方块可拖动 / 右下角拖拽改大小</div>
+    </aside>
+
+    <section id="canvasWrap">
+      <canvas id="map"></canvas>
+      <div id="hud">房间 --</div>
+    </section>
+
+    <aside id="side">
+      <section class="card">
+        <h3>房间</h3>
+        <div id="roomTabs" class="tabs"></div>
+        <div class="row">
+          <label class="field">标题<input id="roomTitle" type="text" /></label>
+        </div>
+        <div class="row tight">
+          <label class="field">宽<input id="roomW" type="number" step="1" min="12" max="80" /></label>
+          <label class="field">高<input id="roomH" type="number" step="1" min="6" max="30" /></label>
+          <label class="field">深<input id="roomD" type="number" step="1" min="12" max="80" /></label>
+        </div>
+        <div class="row tight">
+          <label class="field">主色<input id="roomAccent" type="color" /></label>
+          <label class="field">背景
+            <select id="roomVista">
+              <option value="none">无</option>
+              <option value="ring">巨环</option>
+              <option value="spires">塔林</option>
+              <option value="city">城市</option>
+            </select>
+          </label>
+          <label class="field">开窗
+            <select id="roomOpen">
+              <option value="">无</option>
+              <option value="x-">左</option>
+              <option value="x+">右</option>
+              <option value="z+">后</option>
+            </select>
+          </label>
+        </div>
+        <div class="row tight">
+          <label class="field">曲子
+            <select id="roomTrack">
+              <option value="first">Beat It（第一关）</option>
+              <option value="second">合成器（教程）</option>
+            </select>
+          </label>
+          <label class="check"><input id="roomLock" type="checkbox" /> 清空才开门</label>
+        </div>
+        <div class="row">
+          <button id="addRoomBtn" class="mini">+ 新房间</button>
+          <button id="delRoomBtn" class="mini danger">删除本房</button>
+        </div>
+      </section>
+
+      <section class="card" id="blockCard">
+        <h3>选中方块</h3>
+        <div id="blockEmpty" class="empty">没有选中</div>
+        <div id="blockProps" class="hidden">
+          <div class="row tight">
+            <label class="field">X<input id="bx" type="number" step="0.5" /></label>
+            <label class="field">Z<input id="bz" type="number" step="0.5" /></label>
+          </div>
+          <div class="row tight">
+            <label class="field">宽<input id="bw" type="number" step="0.5" min="0.5" /></label>
+            <label class="field">深<input id="bd" type="number" step="0.5" min="0.5" /></label>
+          </div>
+          <div class="row tight">
+            <label class="field">高<input id="bh" type="number" step="0.1" min="0.2" /></label>
+            <label class="field">底<input id="by" type="number" step="0.1" min="0" /></label>
+          </div>
+          <div class="row tight">
+            <label class="field">类型
+              <select id="bkind">
+                <option value="cover">掩体</option>
+                <option value="wall">隔断墙</option>
+                <option value="platform">高台</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="waveCard">
+        <h3>波次 <span id="waveTotal" class="dim"></span></h3>
+        <div id="chartMode" class="chartMode hidden">本房已改用时间线谱面，下面的波次不生效</div>
+        <div id="waves"></div>
+        <div class="row">
+          <button id="addWaveBtn" class="mini">+ 一波</button>
+        </div>
+        <p class="tip">用「刷怪点」工具在画布上点，就加到当前波；紫球每波最多 2 只。</p>
+      </section>
+
+      <section class="card" id="issuesCard">
+        <h3>校验</h3>
+        <div id="issues" class="issues"><div class="empty">还没有问题</div></div>
+      </section>
+    </aside>
+    <section id="timelinePanel">
+      <div id="tlBar">
+        <span class="tlTitle">时间线</span>
+        <select id="songSelect"></select>
+        <button id="songImportBtn" class="mini">导入本地曲子</button>
+        <input id="songFile" type="file" accept="audio/*" hidden />
+        <label class="mini field">BPM <input id="songBpm" type="number" step="0.01" min="40" max="240" /></label>
+        <label class="mini field">首拍 <input id="songOffset" type="number" step="0.001" min="0" /></label>
+        <button id="detectBtn" class="mini">自动测速</button>
+        <button id="tlPlayBtn" class="mini">播放</button>
+        <label class="mini field">缩放 <input id="tlZoom" type="range" min="18" max="200" value="56" /></label>
+        <span id="tlInfo" class="dim"></span>
+        <span class="spacer"></span>
+        <button id="tlClearBtn" class="mini danger">清空谱面</button>
+      </div>
+      <div id="nodeBar">
+        <span class="tlTitle">选中</span>
+        <span id="nodeWhat" class="dim">未选中节点（点时间线上的圆点/菱形）</span>
+        <label class="mini field" id="nodeEnemyWrap">怪
+          <select id="nodeEnemy">
+            <option value="E1">白 E1</option>
+            <option value="E2">红 E2</option>
+            <option value="E3">蓝 E3</option>
+            <option value="E4">紫 E4</option>
+          </select>
+        </label>
+        <label class="mini field hidden" id="nodeBeamsWrap">束数 <input id="nodeBeams" type="number" min="1" max="6" step="1" value="1" /></label>
+        <label class="mini field" id="nodeAnchorWrap">锚点
+          <input id="nodeAx" type="number" min="-1" max="1" step="0.05" />
+          <input id="nodeAz" type="number" min="-1" max="1" step="0.05" />
+        </label>
+        <span class="tip" id="nodeHint">刷怪点：用「刷怪点」工具在地图上点一下就能改落点</span>
+      </div>
+      <canvas id="timeline"></canvas>
+    </section>
+  </main>
+</body>
+</html>
