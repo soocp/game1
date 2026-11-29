@@ -3,7 +3,7 @@
 > 音乐驱动的第一人称竞技场射击（Doomlike × 音游）。**音乐不是背景，是关卡本身。**
 > 本实现按 `E:/game/S1/` 内的策划案 / 战斗系统 / 敌人机制 / 地图美术 / 开发清单 P0–P8 全量落地。
 
-**在线试玩**：https://soocp.github.io/game1/
+**在线试玩**：https://soocp.github.io/game1/?v=2
 
 **地图编辑器**：https://soocp.github.io/game1/editor.html
 
